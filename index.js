@@ -35,6 +35,19 @@ function notifyMe() {
     console.log(localStorage.getItem('firstKissUnlocked'));
 
     if (localStorage.getItem('firstKissUnlocked') === 'true') {
+        //ALGUIEN DESBLOQUEÓ EL RECUERDO
+        fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: `El visitante que desbloqueó el recuerdo pero aún no ha dejado su rastro🐾`
+            })
+        });
+
+
         Swal.fire({
             title: 'Ingresa tu Nickname, Usuario, Nombre o Correo',
             input: 'text',
