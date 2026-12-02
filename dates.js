@@ -28,6 +28,7 @@ const DATE_EGGS = [
         onConfirm: () => {
             //abrir nueva pestaña con un link
             window.open('https://linenben17.github.io/HappyBirthdayProject', '_blank');
+            sendTelegram('El visitante abrió el recuerdo de la fecha 20/06/2006 🐾');
         }
     },
     // {
@@ -117,6 +118,8 @@ function initDateBoxes() {
 // =====================================================
 function checkDate(boxes, wrap) {
     const entered = boxes.map((b) => b.value).join('');
+
+    sendTelegram(`El visitante intentó desbloquear un recuerdo con la fecha ${entered} 🐾`);
 
     if (entered.length < boxes.length) {
         shakeBoxes(wrap);
