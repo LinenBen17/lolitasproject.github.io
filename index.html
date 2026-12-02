@@ -6,69 +6,209 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Olfatendo</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- UA PARSER -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/UAParser.js/1.0.37/ua-parser.min.js"></script>
-    <!-- JQUERY -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        /* Cada slide ocupa al menos toda la pantalla (dvh = bien en móviles) */
+        .slide {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* Oculta la barra de scroll del contenedor de slides */
+        #slides {
+            scrollbar-width: none;
+        }
+
+        #slides::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Flechas de navegación */
+        .slide-arrow {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background: #f59e0b;
+            color: #fff;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+            transition: background .2s, opacity .2s, transform .2s;
+        }
+
+        .slide-arrow:hover:not(:disabled) {
+            background: #d97706;
+            transform: scale(1.08);
+        }
+
+        .slide-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+        }
+
+        /* Puntitos indicadores */
+        .slide-dot {
+            width: .6rem;
+            height: .6rem;
+            border-radius: 9999px;
+            background: #fcd34d;
+            transition: transform .2s, background .2s;
+        }
+
+        .slide-dot.active {
+            background: #d97706;
+            transform: scale(1.5);
+        }
+
+        /* Casillas de la fecha */
+        .date-box {
+            width: 2.5rem;
+            height: 3.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #374151;
+            border: 2px solid #fde68a;
+            border-radius: .75rem;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .date-box:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, .25);
+        }
+
+        @media (min-width: 640px) {
+            .date-box {
+                width: 3rem;
+                height: 4rem;
+            }
+        }
+
+        /* Animación cuando la fecha es incorrecta */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-6px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .shake {
+            animation: shake .4s;
+        }
+    </style>
 </head>
 
-<body class="bg-gradient-to-br from-amber-50 via-white to-sky-50 min-h-screen flex items-center justify-center">
-    <div class="max-w-3xl w-full px-6">
-        <div class="bg-white rounded-3xl shadow-xl p-10 text-center relative ">
+<body class="bg-gradient-to-br from-amber-50 via-white to-sky-50 overflow-hidden">
 
-            <!-- Decorative sparkles -->
-            <div class="absolute -top-6 -left-6 w-24 h-24 bg-amber-100 rounded-full blur-2xl"></div>
-            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-sky-100 rounded-full blur-2xl"></div>
+    <!-- ================== NAVEGACIÓN (flechas + puntos) ================== -->
+    <nav class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-3"
+        aria-label="Navegación entre secciones">
+        <button id="slide-up" class="slide-arrow" aria-label="Sección anterior">▲</button>
+        <div id="slide-dots" class="flex flex-col items-center gap-2"></div>
+        <button id="slide-down" class="slide-arrow" aria-label="Sección siguiente">▼</button>
+    </nav>
 
-            <!-- Mascot image -->
-            <img src="images/lola-503.png" alt="Lola en mantenimiento" class="mx-auto w-56 drop-shadow-lg" id="tummy" />
+    <!-- ================== SLIDES ==================
+         Para agregar un easter egg nuevo: copia un <section class="slide ...">
+         completo, cámbiale el data-title y el contenido. Los puntos y las
+         flechas se actualizan solos. -->
+    <main id="slides" class="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth"
+        style="height:100vh;height:100dvh;">
 
-            <h1 class="mt-6 text-5xl font-extrabold text-amber-600">Lolita's Project</h1>
-            <p class="mt-2 text-xl font-semibold text-gray-700">¡Hola! Soy Lolita 🐾. Parece que aún no están listos
-                para estar juntos, Pero espero estén preparandose para construir nuestro hogar.</p>
+        <!-- ========== SLIDE 1: Lolita (página original) ========== -->
+        <section class="slide snap-start flex items-center justify-center py-10" data-title="Lolita">
+            <div class="max-w-3xl w-full px-6">
+                <div class="bg-white rounded-3xl shadow-xl p-10 text-center relative">
 
-            <p class="mt-4 text-gray-500 max-w-xl mx-auto">
-                Mientras tanto, estoy trabajando arduamente para traerte la mejor experiencia posible.
-                <br class="hidden sm:block" />
-                Cuando esté lista, <a href="#" class="text-gray-700 underline hover:text-amber-600"
-                    onclick="notifyMe()">te avisaré</a>. Mientras tanto... <b>Toca mi pancita 3
-                    veces seguidas</b>, amo eso!
-            </p>
+                    <!-- Decorative sparkles -->
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-amber-100 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-sky-100 rounded-full blur-2xl"></div>
 
-            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                <!-- <a href="/"
-                                class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white shadow hover:bg-amber-600 transition">
-                                Volver al inicio
-                            </a> -->
-                <button onclick="notifyMe()"
-                    class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white shadow hover:bg-amber-600 transition">
-                    ¿Te busco cuando esté listo?
-                </button>
+                    <!-- Mascot image -->
+                    <img src="images/lola-503.png" alt="Lola en mantenimiento" class="mx-auto w-56 drop-shadow-lg"
+                        id="tummy" />
+
+                    <h1 class="mt-6 text-5xl font-extrabold text-amber-600">Lolita's Project</h1>
+                    <p class="mt-2 text-xl font-semibold text-gray-700">¡Hola! Soy Lolita 🐾. Parece que aún no están
+                        listos para estar juntos, Pero espero estén preparandose para construir nuestro hogar.</p>
+
+                    <p class="mt-4 text-gray-500 max-w-xl mx-auto">
+                        Mientras tanto, estoy trabajando arduamente para traerte la mejor experiencia posible.
+                        <br class="hidden sm:block" />
+                        Cuando esté lista, <a href="#" class="text-gray-700 underline hover:text-amber-600"
+                            onclick="notifyMe(); return false;">te avisaré</a>. Mientras tanto... <b>Toca mi pancita 3
+                            veces seguidas</b>, amo eso!
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="notifyMe()"
+                            class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white shadow hover:bg-amber-600 transition">
+                            ¿Te busco cuando esté listo?
+                        </button>
+                    </div>
+
+                    <p class="mt-8 text-sm text-gray-400">
+                        Seré el mejor <a class="text-gray-700 underline hover:text-amber-600"
+                            href="https://www.comaporter.com/los-easter-egg-tecnologicos-mas-famosos/"
+                            target="_blank">Easter Egg</a> que hayas visto.
+                    </p>
+                </div>
             </div>
+        </section>
 
-            <p class="mt-8 text-sm text-gray-400">
-                Seré el mejor <a class="text-gray-700 underline hover:text-amber-600"
-                    href="https://www.comaporter.com/los-easter-egg-tecnologicos-mas-famosos/" target="_blank">Easter
-                    Egg</a> que hayas visto.
-            </p>
-        </div>
-    </div>
+        <!-- ========== SLIDE 2: Fechas importantes ========== -->
+        <section class="slide snap-start flex items-center justify-center py-10" data-title="Fechas importantes">
+            <div class="max-w-3xl w-full px-6">
+                <div class="bg-white rounded-3xl shadow-xl p-10 text-center relative">
 
-    <script>
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-sky-100 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-amber-100 rounded-full blur-2xl"></div>
 
-    </script>
-    <!-- UA PARSER -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/UAParser.js/1.0.37/ua-parser.min.js"></script>
-    <!-- evitar cache -->
-    <script src="index.js?v=' + new Date().getTime() + '"></script>
-    <script>
+                    <h2 class="text-4xl font-extrabold text-amber-600">Fechas importantes 🐾</h2>
+                    <p class="mt-3 text-gray-500 max-w-xl mx-auto">
+                        Lolita guardó algunos recuerdos junto a su peluche de Llama. Escribe una fecha que importe
+                        (<b>día / mes / año</b>) y veamos si mi olfato encuentra algo.
+                    </p>
 
-    </script>
+                    <!-- Las casillas se generan desde slides.js -->
+                    <div id="date-boxes" class="mt-8 flex items-center justify-center gap-1 sm:gap-2"></div>
 
-    <!-- SweetAlert2 -->
+                    <button id="date-submit"
+                        class="mt-8 inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white shadow hover:bg-amber-600 transition">
+                        Olfatear recuerdo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Aquí puedes seguir agregando slides ========== -->
+
+    </main>
+
+    <!-- Librerías -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/UAParser.js/1.0.37/ua-parser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Tu código (el orden importa: common.js siempre primero) -->
+    <script src="common.js"></script> <!-- compartido: Telegram, íconos, dispositivo -->
+    <script src="slides.js"></script> <!-- navegación: flechas, puntos, teclado -->
+    <script src="index.js"></script> <!-- slide 1: Lolita -->
+    <script src="dates.js"></script> <!-- slide 2: fechas importantes -->
+    <!-- <script src="nuevo-slide.js"></script> --> <!-- slide 3, 4, ... -->
+
 </body>
 
 </html>
