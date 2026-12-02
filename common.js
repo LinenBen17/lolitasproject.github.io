@@ -33,6 +33,13 @@ const ICON_WARNING_2 = {
     imageAlt: 'Warning Lolita Icon'
 };
 
+const ICON_SAD_1 = {
+    imageUrl: 'images/lolita_sad1.png',
+    imageWidth: 120,
+    imageHeight: 150,
+    imageAlt: 'Sad Lolita Icon'
+}
+
 // -----------------------------------------------------
 // Telegram
 // -----------------------------------------------------

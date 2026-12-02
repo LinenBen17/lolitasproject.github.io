@@ -13,12 +13,25 @@
 //   - title:    título de la alerta
 //   - text:     texto (acepta HTML: <b>, <br>, etc.)
 //   - image:    (opcional) imagen del recuerdo. Si no hay, sale Lolita feliz
+//   - imageWidth / imageHeight / imageAlt: (opcionales) tamaño y texto alternativo
+//                de la imagen. Sin ellos: alto automático y alt = title
 //   - button:   (opcional) texto del botón
 //   - telegram: (opcional) mensaje que te llega a Telegram
 //   - onConfirm: (opcional) función que se ejecuta DESPUÉS de que presionen
 //                el botón. Recibe (egg, fecha). Si no la pones, no pasa nada.
 
 const DATE_EGGS = [
+    {
+        date: '08032021', // <-- CAMBIA ESTA FECHA
+        title: 'Ups! Parece que mi olfato está fallando. Estoy tratando encontrar este recuerdo aún...🐾',
+        text: 'Olfateando: 08/03/2021',
+        button: 'Esperaré...🐾',
+        telegram: 'El visitante desbloqueó el recuerdo de la fecha 08/03/2021 🐾',
+        image: 'images/lolita_question.png',
+        imageWidth: 120,
+        imageHeight: 150,
+        imageAlt: 'Recuerdo de la fecha 08/03/2021',
+    },
     {
         date: '20062006', // <-- CAMBIA ESTA FECHA
         title: 'Un día que Lolita nunca olvida 🐾',
@@ -29,6 +42,23 @@ const DATE_EGGS = [
             //abrir nueva pestaña con un link
             window.open('https://linenben17.github.io/HappyBirthdayProject', '_blank');
             sendTelegram('El visitante abrió el recuerdo de la fecha 20/06/2006 🐾');
+        }
+    },
+    {
+        date: '17112006', // <-- CAMBIA ESTA FECHA
+        title: 'Un recuerdo que Lolita creyó haber perdido...🐾',
+        text: '¿17/11/2006? jsjs, pensé que no era una fecha importante para ti... Anyway, ¿Sabes por qué me dolió tanto?',
+        button: 'Ver recuerdo...',
+        telegram: 'El visitante desbloqueó el recuerdo de la fecha 17/11/2006 🐾',
+        // Imagen personalidada tamaño y ancho
+        image: 'images/lolita_sad1.jpg',
+        imageAlt: 'Recuerdo de la fecha 17/11/2006',
+        imageWidth: 150,
+        imageHeight: 150,
+        onConfirm: () => {
+            //abrir nueva pestaña con un link
+            window.open('images/linen_birthday.jpg', '_blank');
+            sendTelegram('El visitante abrió el recuerdo de la fecha 17/11/2006 🐾');
         }
     },
     // {
@@ -156,7 +186,12 @@ function unlockDateEgg(egg, enteredDate) {
         title: egg.title,
         html: egg.text,
         ...(egg.image
-            ? { imageUrl: egg.image, imageHeight: 'auto', imageAlt: egg.title }
+            ? {
+                imageUrl: egg.image,
+                imageWidth: egg.imageWidth,           // si no lo pones, SweetAlert usa su tamaño por defecto
+                imageHeight: egg.imageHeight || 'auto',
+                imageAlt: egg.imageAlt || egg.title,
+            }
             : ICON_SUCCESS),
         confirmButtonText: egg.button || 'Lo guardo en mi corazón 🐾',
     }).then((result) => {
